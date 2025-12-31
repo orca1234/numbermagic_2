@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>숫자 마술</title>
+<style>
+body {
+    background:#111;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    padding-top:80px;
+}
+.box {
+    background:#222;
+    width:360px;
+    margin:auto;
+    padding:30px;
+    border-radius:12px;
+}
+button {
+    padding:10px 20px;
+    font-size:16px;
+    margin:10px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+.yes { background:#2ecc71; }
+.no { background:#e74c3c; }
+.restart { background:#3498db; }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2 id="text">1~60 사이의 숫자를 <br>하나 생각하세요</h2>
+    <div id="buttons">
+        <button onclick="next()">다음</button>
+    </div>
+</div>
+
+<script>
+let step = 0;
+
+const texts = [
+    "그 숫자에 10을 더하세요",
+    "결과를 2로 나누세요",
+    "처음 숫자의 절반을 빼세요",
+    "답은 5인가요?"
+];
+
+function next() {
+    document.getElementById("text").innerText = texts[step];
+
+    step++;
+
+    if (step === texts.length) {
+        document.getElementById("buttons").innerHTML = `
+            <button class="yes" onclick="answer(true)">예</button>
+            <button class="no" onclick="answer(false)">아니오</button>
+        `;
+    }
+}
+
+function answer(correct) {
+    document.getElementById("text").innerText =
+        correct ? "감사합니다^^\n(아래 버튼 눌러서 다시 시작)" : "어? 이게 왜 이러지?\n 다시 해 보세요.";
+
+    document.getElementById("buttons").innerHTML = `
+        <button class="restart" onclick="restart()">다시 시작</button>
+    `;
+}
+
+function restart() {
+    step = 0;
+    document.getElementById("text").innerText =
+        "1~60 사이의 숫자를 하나 생각하세요";
+
+    document.getElementById("buttons").innerHTML = `
+        <button onclick="next()">다음</button>
+    `;
+}
+</script>
+
+</body>
+</html>
